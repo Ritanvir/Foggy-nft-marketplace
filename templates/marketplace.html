@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <h1 class="title">Marketplace</h1>
+  <p class="subtitle">
+    List your NFTs for sale and buy listed NFTs using HB_Marketplace
+  </p>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Marketplace</h2>
+    <span class="pill" id="netPill">Not Connected</span>
+  </div>
+
+  <!-- Wallet actions -->
+  <div class="btn-row">
+    <button class="btn primary" id="btnConnect">Connect MetaMask</button>
+    <button class="btn" id="btnSwitch">Switch Network</button>
+    <button class="btn" id="btnRefresh">Refresh</button>
+  </div>
+
+  <!-- Wallet info -->
+  <div class="info-grid">
+    <div class="info-item">
+      <div class="label">Wallet</div>
+      <div class="value" id="walletAddr">Not connected</div>
+    </div>
+
+    <div class="info-item">
+      <div class="label">ChainId</div>
+      <div class="value">
+        <span id="currentChainId">0</span>
+        <span class="bad" id="wrongNet" style="display:none;">Wrong network</span>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <div class="label">Native balance</div>
+      <div class="value">
+        <span id="nativeBal">0</span>
+        <span id="nativeSymbol">ETH</span>
+      </div>
+    </div>
+
+    <div class="info-item full">
+      <div class="label">Status</div>
+      <div class="value muted" id="statusText">—</div>
+    </div>
+  </div>
+
+  <hr class="sep" />
+
+  <!-- Seller / Buyer -->
+  <div class="grid2">
+
+    <!-- Seller -->
+    <div class="card inner">
+      <h3>Seller (List NFT)</h3>
+
+      <label class="field">
+        <span class="field-label">Token ID</span>
+        <input id="sellTokenId" placeholder="e.g. 1" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Price (ETH)</span>
+        <input id="sellPriceEth" placeholder="e.g. 0.01" />
+      </label>
+
+      <div class="btn-row">
+        <button class="btn" id="btnApproveNft">
+          Approve NFT → Marketplace
+        </button>
+        <button class="btn primary" id="btnCreateListing">
+          Create Listing
+        </button>
+      </div>
+
+      <p class="hint">
+        Step 1: Approve (tokenId) → Step 2: Create Listing (price).
+      </p>
+    </div>
+
+    <!-- Buyer -->
+    <div class="card inner">
+      <h3>Buyer (Buy Listing)</h3>
+
+      <label class="field">
+        <span class="field-label">Listing ID</span>
+        <input id="buyListingId" placeholder="e.g. 1" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Pay (ETH)</span>
+        <input id="buyPayEth" placeholder="e.g. 0.01" />
+      </label>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btnBuy">Buy</button>
+      </div>
+
+      <p class="hint">
+        Buy will open MetaMask and send ETH as msg.value.
+      </p>
+    </div>
+
+  </div>
+
+  <hr class="sep" />
+
+  <!-- Minted NFTs -->
+  <div class="card inner">
+    <div class="row spread">
+      <h3 style="margin:0;">Minted NFTs (from NFT contract)</h3>
+      <button class="btn" id="btnReloadNfts">Reload NFTs</button>
+    </div>
+
+    <div class="muted small" style="margin-top:6px;">
+      Loads recent NFTs using <b>totalMinted()</b> and <b>tokenURI()</b>
+      (Shows last 50 for speed)
+    </div>
+
+    <!-- NFT cards rendered by marketplace.js -->
+    <div id="nftGrid" class="nft-grid" style="margin-top:14px;"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<!-- ✅ Inject config BEFORE marketplace.js -->
+<script id="app-config" type="application/json">
+  {{ cfg | tojson }}
+</script>
+<script>
+  window.APP_CONFIG = JSON.parse(
+    document.getElementById("app-config").textContent
+  );
+</script>
+
+<!-- ✅ ethers already loaded in base.html -->
+<script src="{{ url_for('static', filename='marketplace.js') }}"></script>
+{% endblock %}

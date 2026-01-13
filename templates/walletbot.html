@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>WalletBot (Chat)</h2>
+
+    <div class="row">
+      <label>
+        <b>Network</b>
+        <select id="networkSelect"></select>
+      </label>
+
+      <button class="primary" id="btnConnect">Connect MetaMask</button>
+      <button id="btnSwitch">Switch Network</button>
+      <button id="btnRefresh">Refresh</button>
+    </div>
+
+    <div class="info">
+      <div><b>Wallet:</b> <span id="walletAddr" class="muted">Not connected</span></div>
+      <div>
+        <b>Current chainId:</b> <span id="currentChainId">0</span>
+        <span id="wrongNet" class="bad" style="display:none;">(Wrong network)</span>
+      </div>
+      <div><b>Native balance:</b> <span id="nativeBal">0</span> <span id="nativeSymbol">ETH</span></div>
+      <div class="status"><b>Status:</b> <span id="statusText" class="muted">—</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Chat</h3>
+      <div class="chatbox" id="chatBox"></div>
+
+      <div class="row top10">
+        <input id="chatInput" class="flex1"
+          placeholder="Type: balance   OR   0xReceiverAddress 0.01" />
+        <button id="btnChatSend">Send</button>
+      </div>
+
+      <div class="small top10">
+        Commands:
+        <ul>
+          <li><b>balance</b> → shows balance</li>
+          <li><b>0x.. 0.01</b> → sends native coin</li>
+          <li><b>/network sepolia</b> or <b>/network zksync</b> → then click Switch Network</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Transaction History</h3>
+      <div id="historyBox" class="historybox"></div>
+      <button id="btnClearHistory" class="danger top10">Clear History</button>
+      <div class="small muted top10">
+        History is stored in <b>localStorage</b> per network + wallet.
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='walletbot.js') }}"></script>
+{% endblock %}

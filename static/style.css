@@ -1,0 +1,274 @@
+:root{
+  --bg1:#07101f;
+  --bg2:#052a2a;
+  --card:#0b1220;
+  --border:#1b2a3a;
+  --text:#e8eef6;
+  --muted:#9fb0c2;
+  --good:#19c37d;
+  --bad:#ff4d4f;
+  --btn:#121a2b;
+  --btn2:#0f172a;
+  --shadow: 0 18px 60px rgba(0,0,0,.35);
+  --radius:14px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 500px at 20% 10%, rgba(52, 120, 255, .22), transparent 55%),
+    radial-gradient(1200px 500px at 80% 20%, rgba(0, 255, 170, .16), transparent 50%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  min-height:100vh;
+}
+
+/* Nav */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 18px;
+  background:rgba(7,16,31,.75);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{
+  font-weight:700;
+  letter-spacing:.3px;
+}
+.nav-right{ display:flex; gap:14px; }
+.nav-link{
+  text-decoration:none;
+  color:var(--muted);
+  padding:8px 10px;
+  border-radius:10px;
+  transition:.2s ease;
+}
+.nav-link:hover{ color:var(--text); background:rgba(255,255,255,.05); }
+.nav-link.active{ color:var(--text); background:rgba(255,255,255,.08); }
+
+.wrap{
+  max-width:1050px;
+  margin:24px auto;
+  padding:0 16px 40px;
+}
+
+.page-head{
+  margin:18px 0 14px;
+}
+.title{ margin:0; font-size:34px; }
+.subtitle{ margin:6px 0 0; color:var(--muted); }
+
+/* Card */
+.card{
+  background:rgba(11,18,32,.92);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+}
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+.card-head h2{ margin:0; font-size:22px; }
+
+.pill{
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.10);
+  color:var(--muted);
+  background:rgba(255,255,255,.04);
+}
+
+/* Buttons */
+.btn-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.btn{
+  appearance:none;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.btn:hover{ transform:translateY(-1px); background:rgba(255,255,255,.06); }
+.btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+
+.btn.primary{
+  background:linear-gradient(180deg, rgba(25,195,125,.95), rgba(11,140,90,.95));
+  border:1px solid rgba(25,195,125,.5);
+  color:#04140e;
+  font-weight:700;
+}
+.btn.primary:hover{ background:linear-gradient(180deg, rgba(25,195,125,1), rgba(11,140,90,1)); }
+
+.btn.ghost{
+  background:transparent;
+}
+
+/* Info grid */
+.info-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:12px;
+  margin-top:10px;
+}
+.info-item{
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;
+  padding:12px;
+  background:rgba(255,255,255,.03);
+}
+.info-item.full{ grid-column: 1 / -1; }
+.label{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.value{ font-size:14px; word-break:break-all; }
+.muted{ color:var(--muted); }
+.bad{
+  margin-left:8px;
+  color:var(--bad);
+  font-weight:700;
+}
+.good{ color:var(--good); font-weight:700; }
+
+.sep{
+  border:0;
+  border-top:1px solid rgba(255,255,255,.08);
+  margin:16px 0;
+}
+
+/* Mint grid */
+.mint-grid{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:16px;
+}
+
+@media (max-width: 920px){
+  .info-grid{ grid-template-columns: 1fr; }
+  .mint-grid{ grid-template-columns: 1fr; }
+}
+
+/* Fields */
+.field{
+  display:grid;
+  gap:6px;
+  margin-bottom:12px;
+}
+.field-label{
+  font-size:12px;
+  color:var(--muted);
+}
+.field input, .field textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  outline:none;
+}
+.field input:focus, .field textarea:focus{
+  border-color: rgba(25,195,125,.55);
+  box-shadow: 0 0 0 3px rgba(25,195,125,.12);
+}
+
+.hint{
+  margin:10px 0 0;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* Preview */
+.preview-card{
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;
+  background:rgba(255,255,255,.03);
+  padding:12px;
+}
+.preview-empty{
+  height:210px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(255,255,255,.35);
+  border:1px dashed rgba(255,255,255,.14);
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+#imagePreview{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
+  margin-bottom:10px;
+}
+
+.preview-meta{
+  display:grid;
+  gap:6px;
+}
+.preview-name{
+  font-weight:800;
+}
+.preview-desc{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* Mini log */
+.mini-log{
+  margin-top:12px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;
+  background:rgba(0,0,0,.18);
+  overflow:hidden;
+}
+.mini-log-title{
+  padding:10px 12px;
+  font-size:12px;
+  color:var(--muted);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.mini-log-body{
+  padding:12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size:12px;
+  color:#cfe6ff;
+  min-height:46px;
+  white-space:pre-wrap;
+}
+/* Marketplace NFT grid */
+.nft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+.nft-card{border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25);}
+.nft-img{width:100%;height:180px;object-fit:cover;display:block;}
+.nft-img.empty{display:flex;align-items:center;justify-content:center;color:#9aa3b2;background:rgba(255,255,255,.04);}
+.nft-body{padding:12px;}
+.nft-title{font-weight:700;margin-bottom:6px;}
+.nft-desc{font-size:13px;opacity:.9;margin:8px 0;min-height:36px;}
+.nft-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.btn.small{padding:8px 10px;font-size:12px;border-radius:10px;}
+

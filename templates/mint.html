@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mint — Foggy Flask DApp</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <!-- Top Nav -->
+  <nav class="nav">
+    <div class="nav-left">
+      <div class="brand">Foggy Flask DApp</div>
+    </div>
+    <div class="nav-right">
+      <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+      <a class="nav-link active" href="{{ url_for('mint') }}">Mint</a>
+      <a class="nav-link" href="{{ url_for('marketplace') }}">Marketplace</a>
+      <a class="nav-link" href="{{ url_for('walletbot') }}">WalletBot</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1 class="title">Mint</h1>
+      <p class="subtitle">Upload an image → preview → ready to mint (IPFS + mintWithURI can be wired next)</p>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Mint NFT</h2>
+        <span class="pill" id="netPill">Not Connected</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btnConnect">Connect MetaMask</button>
+        <button class="btn" id="btnSwitch">Switch Network</button>
+        <button class="btn" id="btnRefresh">Refresh</button>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="label">Wallet</div>
+          <div class="value" id="walletAddr">Not connected</div>
+        </div>
+        <div class="info-item">
+          <div class="label">ChainId</div>
+          <div class="value">
+            <span id="currentChainId">0</span>
+            <span class="bad" id="wrongNet" style="display:none;">Wrong network</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="label">Native balance</div>
+          <div class="value">
+            <span id="nativeBal">0</span> <span id="nativeSymbol">ETH</span>
+          </div>
+        </div>
+        <div class="info-item full">
+          <div class="label">Status</div>
+          <div class="value muted" id="statusText">—</div>
+        </div>
+      </div>
+
+      <hr class="sep" />
+
+      <!-- Upload Section -->
+      <div class="mint-grid">
+        <div class="mint-left">
+          <h3>Upload NFT Image</h3>
+
+          <label class="field">
+            <span class="field-label">Choose Image</span>
+            <input type="file" id="imageInput" accept="image/*" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">NFT Name</span>
+            <input type="text" id="nftName" placeholder="e.g. Foggy Cat #1" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">NFT Description</span>
+            <textarea id="nftDesc" rows="4" placeholder="Write a short description..."></textarea>
+          </label>
+
+          <div class="btn-row">
+            <button class="btn primary" id="btnUploadMeta">Upload & Mint NFT</button>
+            <button class="btn ghost" id="btnClear">Clear</button>
+          </div>
+
+          <p class="hint">
+            This UI prepares your image + metadata. Next step: integrate IPFS upload + call <b>FoggyNFT.mintWithURI(tokenURI)</b>.
+          </p>
+        </div>
+
+        <div class="mint-right">
+          <h3>Preview</h3>
+
+          <div class="preview-card" id="previewBox">
+            <div class="preview-empty" id="previewEmpty">
+              No image selected
+            </div>
+
+            <img id="imagePreview" alt="preview" style="display:none;" />
+
+            <div class="preview-meta">
+              <div class="preview-name" id="previewName">—</div>
+              <div class="preview-desc" id="previewDesc">—</div>
+            </div>
+          </div>
+
+          <div class="mini-log">
+            <div class="mini-log-title">Console</div>
+            <div class="mini-log-body" id="miniLog">Ready.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.16.0/dist/ethers.umd.min.js"></script>
+
+<script id="app-config" type="application/json">
+  {{ cfg | tojson }}
+</script>
+<script>
+  window.APP_CONFIG = JSON.parse(document.getElementById("app-config").textContent);
+</script>
+
+<script src="{{ url_for('static', filename='mint.js') }}"></script>
+
+</body>
+</html>

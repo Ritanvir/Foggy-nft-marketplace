@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Welcome</h2>
+    <p class="muted">
+      This is a Flask + MetaMask (ethers.js) dApp UI. Use Mint, Marketplace, and WalletBot from the top menu.
+    </p>
+
+    <div class="grid3">
+      <a class="tile" href="/mint">
+        <div class="tileTitle">Mint</div>
+        <div class="tileText">Mint NFT from your contract (tokenURI flow / your logic).</div>
+      </a>
+
+      <a class="tile" href="/marketplace">
+        <div class="tileTitle">Marketplace</div>
+        <div class="tileText">Approve + List + Buy using your marketplace contract.</div>
+      </a>
+
+      <a class="tile" href="/walletbot">
+        <div class="tileTitle">WalletBot</div>
+        <div class="tileText">Chatbox: <b>balance</b> or <b>address amount</b> to send.</div>
+      </a>
+    </div>
+  </div>
+{% endblock %}
